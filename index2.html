@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOVES - Unlimited Movies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <script src="./script.js"></script>
+
+    <link rel="stylesheet" href="./style.css">
+
+
+</head>
+
+<body>
+    <div class="nav">
+        <div class="navbar-continer">
+            <div class="log-container">
+                <h1 class="logo"><a href="#">MOVES</a></h1>
+            </div>
+            <div class="menu-container">
+                <ul class="menue-list">
+                    <li class="menue-list-item active">
+                        <button class="menulistbutton"><i class="fas fa-home"></i> Home</button>
+                    </li>
+                    <li class="menue-list-item">
+                        <button class="menulistbutton" id="trendsbutton"><i class="fas fa-fire"></i> Trends</button>
+                    </li>
+                    <li class="menue-list-item">
+                        <button class="menulistbutton" id="moviebutton"><i class="fas fa-film"></i> Movies</button>
+                    </li>
+                    <li class="menue-list-item">
+                        <button class="menulistbutton" id="TVbutton"><i class="fas fa-tv"></i> TV Series</button>
+                    </li>
+                </ul>
+            </div>
+            <div class="login-container" style="margin-right: 0px; padding-right: 0px;">
+                <span><a href="./index.html"><button class="loginbutton" id="home-login">login</button></a></span>
+            </div>
+
+            <div class="profile-container" id="profile-text-container">
+                <img src="./media/Perfocal_17-11-2019_TYWFAQ_100_standard-3.jpg" alt="" class="prof-pic">
+                <div class="profile-text-container">
+                    <span class="profile-text">My Profile</span>
+                    <i class="fa-solid fa-caret-down"></i>
+
+                    <!-- Dropdown Menu -->
+                    <ul class="dropdown-menu">
+                        <li><i class="fas fa-bell"></i> Notifications</li>
+                        <a href="./admin.html">
+                            <li style="display: none;" class="adminpanel" id="adminpanel"><i
+                                    class="fas fa-user-shield"></i> Admin Panel</li>
+                        </a>
+                        <li><i class="fas fa-cog"></i> Settings</li>
+                        <li onclick="window.location.href='index.html'"><i class="fas fa-sign-out-alt"></i> Logout</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Light and dark mode toggle -->
+            <div class="toggle">
+                <i class="fa-solid fa-moon toggle-icon"></i>
+                <i class="fa-solid fa-sun toggle-icon"></i>
+                <div class="toggle-ball"></div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="container">
+        <div class="conent-container">
+            <div class="feautured-content"
+                style="background: linear-gradient(to bottom, rgba(0,0,0,0.1), #0b0b0b), url('media/f-1.jpg');">
+                <!-- Removed old img title, using text or keep if image is good logo -->
+                <img class="first-title" src="media/f-t-1.png" alt="" style="display:none;">
+                <!-- Hiding image title if we want text, or keep -->
+                <!-- Let's keep structure but maybe just style text better if image fails -->
+
+                <h1 style="font-size: 60px; font-weight: 800; margin-bottom: 10px; text-transform:uppercase;">Unlimited
+                    Movies.</h1>
+                <p class="feautured-disk">
+                    <span
+                        style="display: block; font-size: 24px; color: var(--accent-color); font-weight:bold; margin-bottom:10px;">Welcome
+                        Back.</span>
+                    Dive into a universe of storytelling. From heart-pounding thrillers to heartwarming comedies, we
+                    have it all.
+                </p>
+                <form action="get" id="inner-search" style="position: relative; width: 100%; max-width: 600px;">
+                    <input type="search" name="search" id="search" placeholder="What are you looking for?">
+                    <button type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                <h2 style="margin-top: 50px; display:inline-flex; align-items:center; gap:10px;">
+                    <a href="#"
+                        style="text-decoration: none; display: flex; align-items: center; gap: 10px; background: var(--accent-color); color: white; padding: 10px 25px; border-radius: 30px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 15px rgba(229,9,20,0.5);">
+                        <i class="fas fa-play"></i> WATCH NOW
+                    </a>
+                </h2>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="original">
+        <div class="movie-list-container" id="trendcontainer">
+            <h1 class="movie-list-title">trends</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+
+        <div class="movie-list-container" id="moviescontainer">
+            <h1 class="movie-list-title">movies</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+
+        <div class="movie-list-container" id="TVcontainer">
+            <h1 class="movie-list-title">TV</h1>
+            <div class="movie-list-wrapper">
+                <div class="movie-list">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+                <i class="fas fa-chevron-right arrow"></i>
+            </div>
+        </div>
+
+    </div>
+
+
+    <footer class="movie-footer">
+        <div class="footer-content">
+            <div class="footer-section about">
+                <h2>About Us</h2>
+                <p style="margin-left: 50px;">Welcome to DJANGO, your ultimate destination for movie lovers. Discover,
+                    review, and share your favorite movies!</p>
+            </div>
+            <div class="footer-section links">
+                <h2>Quick Links</h2>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Now Showing</a></li>
+                    <li><a href="#">Coming Soon</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section social">
+                <h2>Follow Us</h2>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DJANGO. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        let currentUserRole = localStorage.getItem('currentUserRole');
+        let currentUser = localStorage.getItem('currentUsername');
+
+        const loginContainer = document.querySelector('.login-container');
+        const profileContainer = document.getElementById('profile-text-container');
+        const adminPanelItem = document.getElementById('adminpanel');
+
+        if (currentUser) {
+            // User is Logged In
+            profileContainer.style.display = 'flex';
+            if (loginContainer) loginContainer.style.display = 'none';
+        } else {
+            // User is Logged Out
+            profileContainer.style.display = 'none';
+            if (loginContainer) loginContainer.style.display = 'block';
+        }
+
+        if (currentUserRole === 'admin') {
+            adminPanelItem.style.display = 'block';
+        } else {
+            adminPanelItem.style.display = 'none';
+        }
+    </script>
+
+</body>
+
+</html>

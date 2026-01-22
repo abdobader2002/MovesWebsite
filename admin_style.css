@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary-bg: #0b0b0b;
+    --secondary-bg: #181818;
+    --text-color: #f5f5f5;
+    --accent-color: #e50914;
+    --hover-color: #ff3b3b;
+    --border-color: #333;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header/Sidebar Shared */
+header {
+    background-color: var(--secondary-bg);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+header a,
+.btn-back {
+    color: white;
+    text-decoration: none;
+    background: #333;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+header a:hover,
+.btn-back:hover {
+    background-color: var(--accent-color);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background-color: var(--secondary-bg);
+    position: fixed;
+    top: 0;
+    left: -260px;
+    padding-top: 60px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 25px;
+    color: #bbb;
+    text-decoration: none;
+    transition: 0.3s;
+    background: transparent;
+    border-left: 3px solid transparent;
+}
+
+.sidebar a:hover {
+    background-color: #222;
+    color: white;
+    border-left: 3px solid var(--accent-color);
+}
+
+.toggle-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 1001;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.toggle-button:hover {
+    background-color: var(--hover-color);
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 0;
+    padding: 40px;
+    transition: margin-left 0.3s ease;
+}
+
+.main-content.shifted {
+    margin-left: 260px;
+}
+
+/* Forms (Add Movie etc) */
+form {
+    background-color: var(--secondary-bg);
+    padding: 40px;
+    border-radius: 8px;
+    max-width: 800px;
+    margin: 0 auto;
+    border: 1px solid var(--border-color);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-weight: 500;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background-color: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+/* Tables (Manage Movies) */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--secondary-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+th,
+td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #222;
+    color: var(--accent-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+td {
+    color: #ccc;
+    font-size: 14px;
+}
+
+tr:hover {
+    background-color: #222;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, var(--accent-color), #ff4b4b);
+    color: white;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 12px rgba(229, 9, 20, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Edit/Delete Buttons in Table */
+.btn {
+    margin: 0 5px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.btn-delete {
+    background-color: transparent;
+    color: #ff4b4b;
+    border: 1px solid #ff4b4b;
+}
+
+.btn-delete:hover {
+    background-color: #ff4b4b;
+    color: white;
+}
+
+/* Modal */
+#editModal {
+    display: none;
+    /* KEY FIX */
+    background-color: var(--secondary-bg);
+    color: white;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2000;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+#editModal label {
+    margin-top: 10px;
+}
+
+#editModal h3 {
+    margin-top: 0;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+}
